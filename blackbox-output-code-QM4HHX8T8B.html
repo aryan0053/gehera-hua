@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌹 Gehra Hua - Premium Lyrics Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #8B0000, #DC143C, #FF1493, #C71585, #B22222);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .rose-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rose {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #FF69B4, #DC143C);
+            border-radius: 50% 0;
+            animation: floatRose 20s infinite linear;
+        }
+
+        @keyframes floatRose {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 700;
+            text-shadow: 0 0 30px #FF1493, 0 0 60px #DC143C;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #FF1493, 0 0 40px #DC143C, 0 0 60px #FF69B4; }
+            to { text-shadow: 0 0 30px #FF1493, 0 0 60px #DC143C, 0 0 90px #FF69B4; }
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .music-player {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,20,147,0.5);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            margin: 0 auto 3rem;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(220,20,60,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            transform: scale(1.05);
+            border-color: #FF1493;
+            box-shadow: 0 25px 50px rgba(255,20,147,0.6);
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #FF1493, #DC143C);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(220,20,60,0.5);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255,20,147,0.8);
+        }
+
+        .play-btn.playing {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .lyrics-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .lyric-line {
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,20,147,0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lyric-line:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FF1493;
+            box-shadow: 0 30px 60px rgba(220,20,60,0.6);
+            background: rgba(0,0,0,0.4);
+        }
+
+        .lyric-line.active {
+            border-color: #FFD700;
+            box-shadow: 0 0 50px #FFD700, 0 30px 60px rgba(220,20,60,0.8);
+            transform: scale(1.05);
+        }
+
+        .hindi-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            text-shadow: 0 0 20px #FF1493;
+        }
+
+        .translation {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .meaning {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 1.6;
+            background: rgba(255,215,0,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #FF1493;
+        }
+
+        .icons {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .icons.top-left { top: 1rem; left: 1rem; }
+        .icons.bottom-right { bottom: 1rem; right: 1rem; }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF1493, #FFD700);
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.1s ease;
+            z-index: 100;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            color: #FF69B4;
+            font-size: 20px;
+            animation: heartFloat 8s infinite linear;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .music-player {
+                margin: 0 1rem 2rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .lyric-line {
+                margin-bottom: 1.5rem;
+                padding: 1.5rem;
+            }
+        }
+
+        .chorus-highlight {
+            background: linear-gradient(135deg, rgba(255,20,147,0.3), rgba(255,215,0,0.2)) !important;
+            border-color: #FFD700 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="rose-particles" id="roseParticles"></div>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="header">
+        <h1 class="title">🌹 Gehra Hua 🌹</h1>
+        <p class="subtitle">Premium Love Lyrics Experience</p>
+        <div class="music-player">
+            <button class="play-btn" id="playBtn">
+                <i class="fas fa-play"></i>
+            </button>
+            <div style="flex: 1; min-width: 200px;">
+                <div style="font-size: 0.9rem; opacity: 0.8;">Mitraz - Gehra Hua</div>
+                <div style="font-weight: 600; margin-top: 0.2rem;">Official Audio</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lyrics-container">
+        <div class="lyric-line" data-line="0">
+            <div class="icons top-left"><i class="fas fa-wind"></i></div>
+            <div class="hindi-text">Tu agar meri, ye hawayein teri</div>
+            <div class="translation">👉 If you are mine, even the winds belong to you</div>
+            <div class="meaning">💭 The lover is saying: if we're together, everything around me becomes yours too.</div>
+            <div class="icons bottom-right"><i class="fas fa-heart"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="1">
+            <div class="icons top-left"><i class="fas fa-road"></i></div>
+            <div class="hindi-text">Tu agar meri, saari rahein teri</div>
+            <div class="translation">👉 If you are mine, all paths are yours</div>
+            <div class="meaning">💭 My life's direction, my journey—everything is guided by you now.</div>
+            <div class="icons bottom-right"><i class="fas fa-compass"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="2">
+            <div class="icons top-left"><i class="fas fa-exchange-alt"></i></div>
+            <div class="hindi-text">Tu agar meri, main hoon tera</div>
+            <div class="translation">👉 If you are mine, I am yours</div>
+            <div class="meaning">💭 Complete surrender. No ego, no boundaries—just pure belonging.</div>
+            <div class="icons bottom-right"><i class="fas fa-infinity"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="3">
+            <div class="icons top-left"><i class="fas fa-sun"></i></div>
+            <div class="hindi-text">Tu agar meri, ye ujale tere</div>
+            <div class="translation">👉 If you are mine, all light belongs to you</div>
+            <div class="meaning">💭 You are the reason for brightness in my life; even happiness shines because of you.</div>
+            <div class="icons bottom-right"><i class="fas fa-sparkles"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="4">
+            <div class="icons top-left"><i class="fas fa-heartbeat"></i></div>
+            <div class="hindi-text">Tu agar meri, dil hawale tere</div>
+            <div class="translation">👉 If you are mine, my heart is entrusted to you</div>
+            <div class="meaning">💭 Total emotional trust—"my heart is now in your care."</div>
+            <div class="icons bottom-right"><i class="fas fa-key"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="5">
+            <div class="icons top-left"><i class="fas fa-fire"></i></div>
+            <div class="hindi-text">Betaab sa mohabbat ka tu inquilab hai</div>
+            <div class="translation">👉 You are a restless revolution of love</div>
+            <div class="meaning">💭 This love isn't calm—it's powerful, overwhelming, life-changing.</div>
+            <div class="icons bottom-right"><i class="fas fa-bolt"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="6">
+            <div class="icons top-left"><i class="fas fa-dreaming"></i></div>
+            <div class="hindi-text">Mera jahaan teri baahon mein, khwaab khwaab hai</div>
+            <div class="translation">👉 My whole world in your arms feels like a dream</div>
+            <div class="meaning">💭 Being with you feels unreal, like living inside a beautiful dream.</div>
+            <div class="icons bottom-right"><i class="fas fa-cloud"></i></div>
+        </div>
+
+        <div class="lyric-line chorus-highlight" data-line="7">
+            <div class="icons top-left"><i class="fas fa-music"></i></div>
+            <div class="hindi-text">🌊 Chorus: Gehra Hua…</div>
+            <div class="translation">Gehra hua, rang aashiqui gehra hua</div>
+            <div class="meaning">👉 Love has deepened, its color has grown intense<br>💭 Feelings are no longer light—they've become deep, rich, and consuming.</div>
+            <div class="icons bottom-right"><i class="fas fa-wave-square"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="8">
+            <div class="icons top-left"><i class="fas fa-pray"></i></div>
+            <div class="hindi-text">Dariya dua gehra hua</div>
+            <div class="translation">👉 Even my prayers have become deep like an ocean</div>
+            <div class="meaning">💭 This love has reached a spiritual level—every prayer now revolves around you.</div>
+            <div class="icons bottom-right"><i class="fas fa-water"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="9">
+            <div class="icons top-left"><i class="fas fa-crown"></i></div>
+            <div class="hindi-text">Tera hua</div>
+            <div class="translation">👉 I have become yours</div>
+            <div class="meaning">💭 The final confession—complete emotional surrender.</div>
+            <div class="icons bottom-right"><i class="fas fa-star"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="10">
+            <div class="icons top-left"><i class="fas fa-cloud-sun"></i></div>
+            <div class="hindi-text">✨ Palkein jhapakta hai aasamaan…</div>
+            <div class="translation">Palkein jhapakta hai aasamaan</div>
+            <div class="meaning">👉 Even the sky blinks in awe<br>💭 The universe itself seems amazed by your beauty.</div>
+            <div class="icons bottom-right"><i class="fas fa-eye"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="11">
+            <div class="icons top-left"><i class="fas fa-angel-wings"></i></div>
+            <div class="hindi-text">Laakhon farishton ki hai tu jaan</div>
+            <div class="translation">👉 You are dearer than millions of angels</div>
+            <div class="meaning">💭 You're more precious than anything heavenly.</div>
+            <div class="icons bottom-right"><i class="fas fa-halo"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="12">
+            <div class="icons top-left"><i class="fas fa-arms-open"></i></div>
+            <div class="hindi-text">Meri baahon mein rehti, unko bata</div>
+            <div class="translation">👉 Tell them you belong in my arms</div>
+            <div class="meaning">💭 A possessive but loving claim—you belong with me.</div>
+            <div class="icons bottom-right"><i class="fas fa-home"></i></div>
+        </div>
+
+        <div class="lyric-line" data-line="13">
+            <div class="icons top-left"><i class="fas fa-book-open"></i></div>
+            <div class="hindi-text">💞 Tu agar meri hai fasaana tera…</div>
+            <div class="translation
